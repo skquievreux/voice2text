@@ -1,21 +1,29 @@
 version: 2
 updates:
-  # Mantain NPM dependencies
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-
-  # Maintain Rust dependencies
-  - package-ecosystem: "cargo"
-    directory: "/apps/desktop/src-tauri"
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      all-1:
+        patterns:
+          - "*"
+  - package-ecosystem: cargo
+    directory: /apps/desktop/src-tauri
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-
-  # Maintain GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      all-2:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "monthly"
+      interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      all-3:
+        patterns:
+          - "*"
